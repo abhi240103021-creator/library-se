@@ -14,8 +14,6 @@ class TestLibrarySprint1(unittest.TestCase):
         with self.assertRaises(ValueError):
             lib.add_book("1", "Java", "James")
 
-if __name__ == "__main__":
-    unittest.main()
     def test_borrow_book(self):
         lib = Library()
         lib.add_book("1", "Python", "Guido")
@@ -35,3 +33,13 @@ if __name__ == "__main__":
         lib.borrow_book("1")
         lib.return_book("1")
         self.assertEqual(lib.books["1"]["status"], "Available")
+
+    def test_generate_report(self):
+        lib = Library()
+        lib.add_book("1", "Python", "Guido")
+        report = lib.generate_report()
+        self.assertIn("Book ID", report)
+        self.assertIn("Python", report)
+
+if __name__ == "__main__":
+    unittest.main()
